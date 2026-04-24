@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hierarchy Builder</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    textarea { width: 300px; height: 100px; }
+    button { margin-top: 10px; padding: 10px; }
+    pre { background: #f4f4f4; padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Hierarchy API Tester</h2>
+
+<textarea id="input" placeholder="Enter like: A->B, A->C"></textarea><br>
+<button onclick="submitData()">Submit</button>
+
+<h3>Response:</h3>
+<pre id="output"></pre>
+
+<script>
+async function submitData() {
+  const input = document.getElementById("input").value;
+  const data = input.split(",").map(x => x.trim());
+
+  try {
+    const res = await fetch("http://localhost:3000/bfhl", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ data })
+    });
+
+    const json = await res.json();
+    document.getElementById("output").innerText = JSON.stringify(json, null, 2);
+
+  } catch (err) {
+    document.getElementById("output").innerText = "Error connecting to API";
+  }
+}
+</script>
+
+</body>
+</html>
